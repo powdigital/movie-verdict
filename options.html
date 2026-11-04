@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Verdict settings</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Movie Verdict</h1>
+    <p class="lede">Settings are stored in this browser only.</p>
+
+    <form id="form" autocomplete="off">
+      <div class="field">
+        <label for="apiKey">Anthropic API key</label>
+        <div class="inline">
+          <input id="apiKey" type="password" spellcheck="false" placeholder="sk-ant-...">
+          <button type="button" class="btn" id="reveal" aria-pressed="false">Show</button>
+        </div>
+        <p class="hint">Create a key in the Anthropic Console and set a spend limit on it.</p>
+      </div>
+
+      <div class="field">
+        <label for="model">Model</label>
+        <input id="model" list="models" spellcheck="false">
+        <datalist id="models">
+          <option value="claude-haiku-5-5"></option>
+          <option value="claude-sonnet-5-5"></option>
+          <option value="claude-opus-5-5"></option>
+        </datalist>
+        <p class="hint">Haiku is fastest and cheapest. Sonnet reads reviews more carefully.</p>
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="maxUses">Max searches per lookup</label>
+          <input id="maxUses" type="number" min="1" max="8" step="1">
+        </div>
+        <div class="field">
+          <label for="cacheDays">Cache results (days, 0 = off)</label>
+          <input id="cacheDays" type="number" min="0" max="30" step="1">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="domains">Sources searched <span id="domainCount" class="count"></span></label>
+        <textarea id="domains" rows="12" spellcheck="false"></textarea>
+        <p class="hint">One domain per line. Only these sites are searched. Subdomains are included.</p>
+      </div>
+
+      <div class="buttons">
+        <button type="submit" class="btn primary">Save</button>
+        <button type="button" class="btn" id="test">Test connection</button>
+        <button type="button" class="btn" id="resetDomains">Reset sources</button>
+        <button type="button" class="btn" id="clearCache">Clear cache</button>
+      </div>
+      <p id="status" class="status-line" role="status"></p>
+    </form>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
